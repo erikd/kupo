@@ -5,6 +5,9 @@ module Kupo.Data.Cardano.Metadata
 
 import Kupo.Prelude
 
+import Unsafe.Coerce
+    ( unsafeCoerce
+    )
 import Cardano.Ledger.Allegra.TxAuxData
     ( AllegraTxAuxData (..)
     )
@@ -22,12 +25,7 @@ import Kupo.Data.Cardano.MetadataHash
     ( MetadataHash
     , metadataHashToJson
     )
-import Ouroboros.Consensus.Util
-    ( eitherToMaybe
-    )
-
 import qualified Cardano.Ledger.Allegra.Scripts as Ledger.Allegra
-import qualified Cardano.Ledger.Alonzo.TxAuxData as Ledger.Alonzo
 import qualified Cardano.Ledger.Core as Ledger
 import qualified Cardano.Ledger.Shelley.TxAuxData as Ledger
 import qualified Data.Aeson as Json
@@ -176,12 +174,12 @@ fromMaryMetadata (AllegraTxAuxData labels timelocks) =
 
 fromAlonzoMetadata :: AlonzoTxAuxData AlonzoEra -> Metadata
 fromAlonzoMetadata =
-    Ledger.Alonzo.translateAlonzoTxAuxData
+    unsafeCoerce
 {-# INLINABLE fromAlonzoMetadata #-}
 
 fromBabbageMetadata :: AlonzoTxAuxData BabbageEra -> Metadata
 fromBabbageMetadata =
-    Ledger.upgradeTxAuxData
+    unsafeCoerce
 {-# INLINABLE fromBabbageMetadata #-}
 
 fromConwayMetadata :: AlonzoTxAuxData ConwayEra -> Metadata
